@@ -50,7 +50,7 @@ chrome.webNavigation.onBeforeNavigate.addListener(
       
       // This is not a definitive mix, redirect to clean URL
       if (videoId) {
-        const cleanUrl = `https://www.youtube.com/watch?v=${videoId}`;
+        const cleanUrl = `https://www.youtube.com/watch?v=${videoId}&`;
         if (cleanUrl !== details.url) {
           chrome.tabs.update(details.tabId, {
             url: cleanUrl
@@ -80,4 +80,5 @@ setInterval(() => {
       definiteMixNavigations.set(tabId, new Set(videos.slice(-10)));
     }
   }
+
 }, 60000); // Clean up every minute
