@@ -55,7 +55,7 @@
 
   // Intercept history API calls
   history.pushState = function(state, title, url) {
-    const cleanedUrl = cleanUrl(url);
+    let cleanedUrl = cleanUrl(url);
     return originalPushState.call(this, state, title, cleanedUrl);
   };
 
@@ -116,5 +116,6 @@
     childList: true,
     subtree: true
   });
+
 
 })();
