@@ -13,7 +13,7 @@ This Chrome extension prevents YouTube from automatically opening music videos i
 
 ## Installation
 
-1. Download all the files (`manifest.json`, `content.js`, `injected.js`, `background.js`) to a folder
+1. Download all the files (`manifest.json`, `content.js`) to a folder
 2. Open Chrome or any chromium browser and go to `chrome://extensions/` in case of different browser it's usually `(BrowserName)://extensions/`
 3. Enable "Developer mode" in the top right
 4. Click "Load unpacked" and select the folder containing the extension files
@@ -21,20 +21,12 @@ This Chrome extension prevents YouTube from automatically opening music videos i
 
 ## How it works
 
-The extension uses multiple approaches to ensure comprehensive coverage:
-
-1. **Background script**: Intercepts navigation events before they happen
-2. **Content script**: Monitors URL changes and DOM mutations
-3. **Injected script**: Intercepts browser APIs and link clicks in the page context
-4. **Mix detection**: Looks for the `&list=` and `&start_radio=1`
+when clicking on video, script checkes if element was orginally a mix or video. It returns orginal form. 
 
 ## Files included
 
 - `manifest.json` - Extension configuration
-- `content.js` - Content script that monitors the page
-- `injected.js` - Script that runs in page context to intercept navigation
-- `background.js` - Service worker for handling navigation events
-- `README.md` - This documentation
+- `content.js` - Content script that ensures that videos stay videos without completely removing mixes.
 
 ## Technical details
 
