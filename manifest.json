@@ -18,16 +18,7 @@
     {
       "matches": ["*://www.youtube.com/*", "*://youtube.com/*"],
       "js": ["content.js"],
-      "run_at": "document_start"
-    }
-  ],
-  "background": {
-    "service_worker": "background.js"
-  },
-  "web_accessible_resources": [
-    {
-      "resources": ["injected.js"],
-      "matches": ["*://www.youtube.com/*", "*://youtube.com/*"]
+      "run_at": "document_idle"
     }
   ]
 }
