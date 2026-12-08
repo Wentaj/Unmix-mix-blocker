@@ -1,27 +1,37 @@
-function checkIfLinkIsMixOrVideo(str){
-            if(str.match(/\/watch.*/)){
-                link = new Map()
-            const listStart = str.indexOf("&list=");
-            const radioStart = str.indexOf("&start_radio=1");
-             const part1 = str.slice(0, listStart);
-                link.set("VideoLink",part1)
-            const part2 = str.slice(listStart, radioStart);
-                link.set("RadioLink",part2+"&start_radio=1")
-                if(radioStart+"&start_radio=1".length!=str.length){
-                    const part3 = str.slice(radioStart); 
-                    link.set("NotAnActuallMixString",part3)
-                }
-                if(link.has("NotAnActuallMixString")){
-                    
-                    console.log(link.get("VideoLink"))
-                    str.href = link.get("VideoLink")
-                }
-                else
-                {
-                    console.log(link.get("VideoLink")+link.get("RadioLink"));
-                    str.href(link.get("VideoLink")+link.get("RadioLink"))
-                }
-        }
-            }
-            
-document.querySelectorAll(a[href]).forEach(checkIfLinkIsMixOrVideo)
+function cleanYouTubeLink(href) {
+  if (!href.includes("/watch")) return href;
+
+  const listStart = href.indexOf("&list=");
+  if (listStart === -1) return href;
+
+  const videoLink = href.slice(0, listStart);
+  const radioStart = href.indexOf("&start_radio=1");
+
+  if (radioStart === -1) return videoLink;
+
+  const extraPart = href.slice(radioStart + "&start_radio=1".length);
+  return extraPart.length > 0 ? videoLink : href;
+}
+
+function handleLinkClick(event) {
+  const link = event.target.closest("a[href]");
+  if (!link) return;
+
+  const newUrl = cleanYouTubeLink(link.href);
+  if (newUrl === link.href) return; 
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  const newTab =
+    event.type === "auxclick" || event.ctrlKey || event.metaKey || event.shiftKey;
+
+  if (newTab) {
+    window.open(newUrl, "_blank");
+  } else {
+    window.location.assign(newUrl);
+  }
+}
+
+["click", "auxclick"].forEach((type) =>
+  document.addEventListener(type, handleLinkClick, true)
+);
