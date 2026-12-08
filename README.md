@@ -7,7 +7,7 @@ This Chrome extension prevents YouTube from automatically opening music videos i
 
 ## What it does
 
-- **Blocks automatic mix creation**: When you click on a regular music video, it prevents YouTube from adding mix parameters (`&list=&Smtng&start_radio=1`) to the URL
+- **Blocks automatic mix creation**: When you click on a regular music video, it prevents YouTube from adding mix parameters (`&start_radio=1{randomChars}`) to the URL
 - **Preserves real mixes**: If you're actually viewing a mix playlist (identified by the "Mix" badge), it leaves the functionality intact
 - **Works with navigation**: Handles both direct links and YouTube's single-page app navigation
 
