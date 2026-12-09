@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Unmix",
-  "version": "1.4",
+  "version": "1.4.1",
   "description": "Prevents YouTube from automatically opening music videos in mixes",
   "icons": { "16": "ikon16.png",
            "48": "ikon48.png",

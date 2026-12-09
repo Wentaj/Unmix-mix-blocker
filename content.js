@@ -7,7 +7,13 @@ function cleanYouTubeLink(href) {
   const videoLink = href.slice(0, listStart);
   const radioStart = href.indexOf("&start_radio=1");
 
+  if (href.indexOf("&list=")!=-1&&href.indexOf("&start_radio=1")===-1) return href;
+
   if (radioStart === -1) return videoLink;
+
+  
+
+
 
   const extraPart = href.slice(radioStart + "&start_radio=1".length);
   return extraPart.length > 0 ? videoLink : href;
